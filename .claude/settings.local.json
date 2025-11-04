@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(powershell -Command \"git status\")",
+      "Bash(powershell -Command \"git diff\")",
+      "Bash(powershell -Command \"git log -5 --oneline\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

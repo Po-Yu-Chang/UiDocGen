@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UiDocGen Configuration",
+  "type": "object",
+  "required": ["targetAssembly"],
+  "properties": {
+    "targetAssembly": {
+      "type": "string",
+      "description": "目標 WPF 組件路徑"
+    },
+    "startupXaml": {
+      "type": "string",
+      "description": "啟動 XAML URI (選填)"
+    },
+    "runMode": {
+      "type": "string",
+      "enum": ["OutOfProcess", "InProcess"],
+      "default": "OutOfProcess",
+      "description": "執行模式"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}-[A-Z]{2}$"
+      },
+      "default": ["zh-TW"],
+      "description": "語系清單"
+    },
+    "localization": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["ResourceDictionary", "Resx", "Custom"],
+          "default": "ResourceDictionary"
+        },
+        "resourceDictionaries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "resxBaseName": {
+          "type": "string"
+        },
+        "customBridgeType": {
+          "type": "string"
+        }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Adapter 型別 (含組件限定名)"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["type"]
+    },
+    "includePatterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "包含模式 (Regex)"
+    },
+    "excludePatterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "排除模式 (Regex)"
+    },
+    "pageKinds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Page", "Window"]
+      },
+      "default": ["Page", "Window"]
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "dpi": {
+          "type": "integer",
+          "default": 144,
+          "description": "DPI 設定"
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": ["integer", "null"],
+              "default": 1600
+            },
+            "height": {
+              "type": ["integer", "null"],
+              "default": 900
+            }
+          }
+        },
+        "quiescenceDelay": {
+          "type": "integer",
+          "default": 500,
+          "description": "UI 穩定等待時間 (毫秒)"
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "resourceDictionaries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "輸出路徑"
+        },
+        "structure": {
+          "type": "string",
+          "enum": ["ByLanguageFirst", "ByPagesFirst"],
+          "default": "ByLanguageFirst"
+        },
+        "assetsDir": {
+          "type": "string",
+          "default": "assets/images"
+        },
+        "markdownExtension": {
+          "type": "string",
+          "default": ".md"
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "logLevel": {
+          "type": "string",
+          "enum": ["Trace", "Debug", "Info", "Warning", "Error"],
+          "default": "Info"
+        },
+        "logFilePath": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

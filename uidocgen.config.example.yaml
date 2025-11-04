@@ -1,0 +1,103 @@
+# UiDocGen 設定檔範例
+# 支援 YAML 格式
+
+# 目標組件路徑 (必填)
+targetAssembly: "bin/Release/MyApp.exe"
+
+# 啟動 XAML (選填，通常不需要)
+# startupXaml: "/MyApp;component/App.xaml"
+
+# 執行模式 (OutOfProcess | InProcess)
+runMode: OutOfProcess
+
+# 語系清單
+languages:
+  - zh-TW
+  - zh-CN
+  - en-US
+
+# 語系設定
+localization:
+  # 模式 (ResourceDictionary | Resx | Custom)
+  mode: ResourceDictionary
+  
+  # ResourceDictionary URI 對照
+  resourceDictionaries:
+    zh-TW:
+      - "pack://application:,,,/MyApp;component/Localization/zh-TW.xaml"
+    zh-CN:
+      - "pack://application:,,,/MyApp;component/Localization/zh-CN.xaml"
+    en-US:
+      - "pack://application:,,,/MyApp;component/Localization/en-US.xaml"
+  
+  # Resx 基礎名稱 (當 mode=Resx 時使用)
+  # resxBaseName: "MyApp.Properties.Resources"
+  
+  # 自訂橋接型別 (當 mode=Custom 時使用)
+  # customBridgeType: "MyApp.CustomLocalizationBridge, MyApp"
+
+# Adapter 設定 (選填)
+adapter:
+  # Adapter 型別 (含組件限定名)
+  type: "MyApp.DocGen.MyAppAdapter, MyApp"
+  
+  # 自訂引數
+  args:
+    EnableSimulation: "true"
+    SimulationScenario: "Production"
+
+# 包含模式 (Regex)
+includePatterns:
+  - "^MyApp\\.Views\\."
+  - "^MyApp\\.Pages\\."
+
+# 排除模式 (Regex)
+excludePatterns:
+  - "Test"
+  - "Experimental"
+  - "Debug"
+
+# 頁面種類
+pageKinds:
+  - Page
+  - Window
+
+# 渲染設定
+render:
+  # DPI (96 | 144 | 192)
+  dpi: 144
+  
+  # 尺寸 (null 為自動)
+  size:
+    width: 1600
+    height: 900
+  
+  # 等待時間 (毫秒)
+  quiescenceDelay: 500
+
+# 主題設定 (選填)
+theme:
+  resourceDictionaries:
+    - "/MyApp;component/Themes/Default.xaml"
+
+# 輸出設定
+output:
+  # 輸出路徑
+  path: "./docs/ui"
+  
+  # 輸出結構 (ByLanguageFirst | ByPagesFirst)
+  structure: ByLanguageFirst
+  
+  # 資源目錄
+  assetsDir: "assets/images"
+  
+  # Markdown 副檔名
+  markdownExtension: ".md"
+
+# 診斷設定
+diagnostics:
+  # 記錄層級 (Trace | Debug | Info | Warning | Error)
+  logLevel: Info
+  
+  # 記錄檔路徑 (選填)
+  # logFilePath: "./logs/uidocgen.log"
